@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: Pimplerider
+
+  datasource:
+    driverClassName: org.h2.Driver
+    url: jdbc:h2:~/pimplerider
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
