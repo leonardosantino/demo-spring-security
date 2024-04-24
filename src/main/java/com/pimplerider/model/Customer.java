@@ -30,4 +30,3 @@ public class Customer {
     @OneToOne(mappedBy = "customer")
     private Address address;
 }
-

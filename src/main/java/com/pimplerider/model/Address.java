@@ -39,6 +39,7 @@ public class Address {
 
     @OneToOne
     @JoinColumn(name = "customerId", insertable = false, updatable = false)
+
     @JsonIgnore
     private Customer customer;
 }
