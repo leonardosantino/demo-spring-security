@@ -13,13 +13,18 @@ public class CartController {
     @Autowired
     private CartService cartService;
 
+    @PostMapping
+    public Cart save(@RequestBody Cart cart) {
+        return cartService.save(cart);
+    }
+
+    @PatchMapping
+    public Cart update(@RequestBody Cart cart) {
+        return cartService.update(cart);
+    }
+
     @GetMapping
     public List<Cart> listAll() {
         return cartService.findAll();
-    }
-
-    @PostMapping
-    public Cart createCart(@RequestBody Cart cart) {
-        return cartService.save(cart);
     }
 }

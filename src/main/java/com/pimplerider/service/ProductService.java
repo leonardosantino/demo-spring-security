@@ -2,6 +2,7 @@ package com.pimplerider.service;
 
 import com.pimplerider.model.Product;
 import com.pimplerider.repository.ProductRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,7 +18,7 @@ public class ProductService {
     }
 
     public Product findById(Long id) {
-        return repository.findById(id).orElse(null);
+        return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Product not found"));
     }
 
     public List<Product> findBySellerId(Long id) {
