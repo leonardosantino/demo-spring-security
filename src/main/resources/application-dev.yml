@@ -4,12 +4,12 @@ spring:
 
   datasource:
     driverClassName: org.h2.Driver
-    url: jdbc:h2:~/pimplerider
-    username: sa
-    password:
+    url: jdbc:h2:~/.h2/pimplerider
+    username: root
+    password: root
   h2:
     console:
       enabled: true
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: create
