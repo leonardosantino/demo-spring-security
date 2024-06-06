@@ -1,5 +1,6 @@
 package com.pimplerider.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -15,6 +16,7 @@ public class Cart {
     private double total;
 
     @OneToOne
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private Customer customer;
     @ManyToMany
     private List<Product> products;

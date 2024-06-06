@@ -3,6 +3,7 @@ package com.pimplerider.controller;
 import com.pimplerider.model.Cart;
 import com.pimplerider.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,13 +15,14 @@ public class CartController {
     private CartService cartService;
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Cart save(@RequestBody Cart cart) {
         return cartService.save(cart);
     }
 
-    @PatchMapping
-    public Cart update(@RequestBody Cart cart) {
-        return cartService.update(cart);
+    @GetMapping("/{id}")
+    public Cart findById(@PathVariable Long id) {
+        return cartService.findById(id);
     }
 
     @GetMapping
