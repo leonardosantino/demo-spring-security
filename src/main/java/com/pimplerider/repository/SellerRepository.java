@@ -1,7 +1,8 @@
 package com.pimplerider.repository;
 
 import com.pimplerider.model.Seller;
+import com.pimplerider.validation.EmailRepository;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface SellerRepository extends JpaRepository<Seller, Long> {
+public interface SellerRepository extends JpaRepository<Seller, Long>, EmailRepository {
 }
