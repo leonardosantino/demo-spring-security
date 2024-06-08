@@ -1,7 +1,7 @@
 package com.pimplerider.controller;
 
 import com.pimplerider.dto.request.QuantityRequest;
-import com.pimplerider.model.Product;
+import com.pimplerider.model.entity.Product;
 import com.pimplerider.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -33,10 +33,4 @@ public class ProductController {
     public List<Product> listAll() {
         return service.findAll();
     }
-
-    @PutMapping("/{id}/quantity")
-    public Product decreaseQuantity(@PathVariable Long id, @RequestBody QuantityRequest request) {
-       return service.decreaseQuantity(id, request.getQuantity());
-    }
-
 }

@@ -1,6 +1,6 @@
 package com.pimplerider.controller;
 
-import com.pimplerider.model.Cart;
+import com.pimplerider.model.entity.Cart;
 import com.pimplerider.service.CartService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

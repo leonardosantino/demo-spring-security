@@ -1,6 +1,6 @@
 package com.pimplerider.service;
 
-import com.pimplerider.model.Product;
+import com.pimplerider.model.entity.Product;
 import com.pimplerider.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,14 +27,5 @@ public class ProductService {
 
     public List<Product> findAll() {
         return repository.findAll();
-    }
-
-
-    public Product decreaseQuantity(Long id, int quantity) {
-        Product product = findById(id);
-
-        product.setQuantity(product.getQuantity() - quantity);
-
-        return save(product);
     }
 }

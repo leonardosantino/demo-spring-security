@@ -1,4 +1,4 @@
-package com.pimplerider.model;
+package com.pimplerider.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
@@ -7,14 +7,13 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-@Entity
 @Table(name = "Orders")
+@Entity
 public class Order {
     @Id
     @GeneratedValue
-    private Long id;
+    private long id;
 
-    private double total;
 
     @ManyToOne
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)

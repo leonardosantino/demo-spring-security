@@ -1,7 +1,7 @@
 package com.pimplerider.service;
 
-import com.pimplerider.model.Cart;
-import com.pimplerider.model.Product;
+import com.pimplerider.model.entity.Cart;
+import com.pimplerider.model.entity.Product;
 import com.pimplerider.repository.CartRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,9 +15,6 @@ public class CartService {
     private CartRepository repository;
 
     public Cart save(Cart cart) {
-
-       cart.setTotal(cart.getProducts().stream().mapToDouble(Product::getPrice).sum());
-
         return repository.save(cart);
     }
 

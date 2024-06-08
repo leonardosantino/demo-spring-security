@@ -1,4 +1,4 @@
-package com.pimplerider.model;
+package com.pimplerider.model.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -7,10 +7,11 @@ import lombok.Data;
 
 @Data
 @Entity
-public class Seller {
+public class Seller extends User {
     @Id
     @GeneratedValue
-    private Long id;
+    private long id;
     private String name;
-    private String email;
+    private String document;
+    private String address;
 }

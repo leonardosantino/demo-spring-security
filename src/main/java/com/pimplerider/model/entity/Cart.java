@@ -1,4 +1,4 @@
-package com.pimplerider.model;
+package com.pimplerider.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
@@ -11,7 +11,7 @@ import java.util.List;
 public class Cart {
     @Id
     @GeneratedValue
-    private Long id;
+    private long id;
 
     private double total;
 

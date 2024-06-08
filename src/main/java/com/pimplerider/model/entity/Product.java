@@ -1,4 +1,4 @@
-package com.pimplerider.model;
+package com.pimplerider.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
@@ -10,7 +10,7 @@ public class Product {
 
     @Id
     @GeneratedValue
-    private Long id;
+    private long id;
 
     private String name;
     private String description;

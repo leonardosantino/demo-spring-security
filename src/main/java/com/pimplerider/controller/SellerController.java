@@ -1,6 +1,6 @@
 package com.pimplerider.controller;
 
-import com.pimplerider.model.Seller;
+import com.pimplerider.model.entity.Seller;
 import com.pimplerider.service.SellerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

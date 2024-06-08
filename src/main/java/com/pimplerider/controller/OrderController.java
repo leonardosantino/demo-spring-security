@@ -1,6 +1,6 @@
 package com.pimplerider.controller;
 
-import com.pimplerider.model.Order;
+import com.pimplerider.model.entity.Order;
 import com.pimplerider.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

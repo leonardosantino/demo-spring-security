@@ -1,6 +1,6 @@
 package com.pimplerider.repository;
 
-import com.pimplerider.model.Product;
+import com.pimplerider.model.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
