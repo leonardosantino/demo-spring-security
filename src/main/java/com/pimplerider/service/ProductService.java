@@ -17,11 +17,11 @@ public class ProductService {
         return repository.save(product);
     }
 
-    public Product findById(Long id) {
+    public Product findById(long id) {
         return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Product not found"));
     }
 
-    public List<Product> findBySellerId(Long id) {
+    public List<Product> findBySellerId(long id) {
         return repository.findBySellerId(id);
     }
 

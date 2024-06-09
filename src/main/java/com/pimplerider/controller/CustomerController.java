@@ -13,13 +13,18 @@ public class CustomerController {
     @Autowired
     private CustomerService service;
 
-    @GetMapping
-    public List<Customer> listAll() {
-        return service.findAll();
-    }
-
     @PostMapping
     public Customer save(@RequestBody Customer customer) {
         return service.save(customer);
+    }
+
+    @GetMapping("/{id}")
+    public Customer findById(@PathVariable long id) {
+        return service.findById(id);
+    }
+
+    @GetMapping
+    public List<Customer> listAll() {
+        return service.findAll();
     }
 }

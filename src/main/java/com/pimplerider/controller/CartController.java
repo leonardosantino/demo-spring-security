@@ -21,7 +21,7 @@ public class CartController {
     }
 
     @GetMapping("/{id}")
-    public Cart findById(@PathVariable Long id) {
+    public Cart findById(@PathVariable long id) {
         return cartService.findById(id);
     }
 

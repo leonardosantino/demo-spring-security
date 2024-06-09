@@ -2,6 +2,7 @@ package com.pimplerider.model.entity;
 
 import com.pimplerider.model.Role;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
@@ -13,8 +14,8 @@ import lombok.Data;
 @Table(name = "Users")
 @Inheritance(strategy = InheritanceType.JOINED)
 public class User {
-
     @Id
+    @GeneratedValue
     private long id;
     private String email;
     private String password;

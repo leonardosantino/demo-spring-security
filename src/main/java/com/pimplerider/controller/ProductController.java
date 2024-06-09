@@ -20,12 +20,12 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public Product findById(@PathVariable Long id) {
+    public Product findById(@PathVariable long id) {
         return service.findById(id);
     }
 
     @GetMapping("/seller/{id}")
-    public List<Product> findBySellerId(@PathVariable Long id) {
+    public List<Product> findBySellerId(@PathVariable long id) {
         return service.findBySellerId(id);
     }
 

@@ -2,6 +2,7 @@ package com.pimplerider.service;
 
 import com.pimplerider.model.entity.Customer;
 import com.pimplerider.repository.CustomerRepository;
+import com.pimplerider.security.PasswordEncoder;
 import com.pimplerider.validation.EmailValidation;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
@@ -12,21 +13,22 @@ import java.util.List;
 public class CustomerService {
     private final CustomerRepository repository;
     private final EmailValidation emailValidation;
+    private final PasswordEncoder encoder;
 
     public CustomerService(CustomerRepository repository) {
         this.repository = repository;
         this.emailValidation = new EmailValidation(repository);
+        this.encoder = new PasswordEncoder();
     }
 
     public Customer save(Customer customer) {
-        System.out.println(emailValidation);
-        emailValidation
-               .existsByEmail(customer.getEmail());;
+        emailValidation.existsByEmail(customer.getEmail());
+        customer.setPassword(encoder.encode(customer.getPassword()));
 
         return repository.save(customer);
     }
 
-    public Customer findById(Long id) {
+    public Customer findById(long id) {
         return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Customer not found"));
     }
 

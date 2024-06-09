@@ -19,7 +19,7 @@ public class SellerController {
     }
 
     @GetMapping("/{id}")
-    public Seller findById(@PathVariable Long id) {
+    public Seller findById(@PathVariable long id) {
         return sellerService.findById(id);
     }
 

@@ -18,7 +18,7 @@ public class CartService {
         return repository.save(cart);
     }
 
-    public Cart findById(Long id) {
+    public Cart findById(long id) {
         return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Cart not found"));
     }
 
