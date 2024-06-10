@@ -14,3 +14,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop
+
+rsa:
+  privateKey: classpath:rsa/pimplerider.pem
+  publicKey: classpath:rsa/pimplerider.pem.pub

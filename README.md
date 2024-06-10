@@ -19,3 +19,9 @@ Security:
         - password
     Headers:
         X-CSRF-TOKEN: DMC3RFcvYsuxaK3CcAjiADDr0HNUcjN
+
+RSA:
+ DOC: https://auth0.com/docs/secure/application-credentials/generate-rsa-key-pair
+
+- Private:
+- Public:
