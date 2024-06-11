@@ -8,9 +8,13 @@ public class EmailValidation {
 
     private EmailRepository repository;
 
-    public void existsByEmail(String email){
+    public void emailAlreadyExists(String email){
         if (repository.existsByEmail(email)) {
             throw new EmailAlreadyExistsException("E-mail already registered");
         }
+    }
+
+    public boolean existsByEmail(String email){
+        return repository.existsByEmail(email);
     }
 }

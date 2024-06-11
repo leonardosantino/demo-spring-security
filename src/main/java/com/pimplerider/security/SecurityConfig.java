@@ -39,7 +39,9 @@ public class SecurityConfig {
                 .sessionManagement(configurer -> configurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(registry -> registry
                         .requestMatchers(HttpMethod.POST, "/auth").permitAll()
-                        .requestMatchers("/sellers/**").hasAuthority("SCOPE_SELLER").anyRequest().authenticated()
+                        .requestMatchers(HttpMethod.POST,"/sellers").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/sellers/sign-in").permitAll()
+                        .anyRequest().authenticated()
                 );
 
         return http.build();
@@ -47,14 +49,16 @@ public class SecurityConfig {
 
     @Bean
     public JwtEncoder jwtEncoder() {
-        JWK jwk = new RSAKey.Builder(publicKey).privateKey(privateKey).build();
-        ImmutableJWKSet<SecurityContext> jwks = new ImmutableJWKSet<>(new JWKSet(jwk));
+        var rsaKey = new RSAKey.Builder(publicKey).privateKey(privateKey).build();
+        var jwtEncoder  = new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(rsaKey)));
 
-        return new NimbusJwtEncoder(jwks);
+        return jwtEncoder;
     }
 
     @Bean
     public JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder.withPublicKey(publicKey).build();
+        var jwtDecoder = NimbusJwtDecoder.withPublicKey(publicKey).build();
+
+        return jwtDecoder;
     }
 }

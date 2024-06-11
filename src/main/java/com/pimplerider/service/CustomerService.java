@@ -22,7 +22,7 @@ public class CustomerService {
     }
 
     public Customer save(Customer customer) {
-        emailValidation.existsByEmail(customer.getEmail());
+        emailValidation.emailAlreadyExists(customer.getEmail());
         customer.setPassword(encoder.encode(customer.getPassword()));
 
         return repository.save(customer);
