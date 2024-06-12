@@ -1,7 +1,6 @@
 package com.pimplerider.controller;
 
 import com.pimplerider.dto.request.UserRequest;
-import com.pimplerider.dto.response.TokenResponse;
 import com.pimplerider.dto.response.UserResponse;
 import com.pimplerider.model.Scope;
 import com.pimplerider.model.entity.Seller;
@@ -27,7 +26,6 @@ public class SellerController {
         var id = service.authenticate(user).getId();
         var token = tokenEncoder.encode(Map.of("scope", Scope.SELLER));
         var expiresIn = Instant.now().plusSeconds(60);
-
 
         return new UserResponse(id, token, expiresIn);
     }

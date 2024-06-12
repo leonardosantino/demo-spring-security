@@ -1,3 +1,21 @@
 spring:
   application:
     name: Pimplerider
+  security:
+    user:
+      name: pimplerider
+      password: 2fbb2947-45eb-44fa-adb6-25db9a45b152
+  datasource:
+    username: pimplerider
+    password:
+    url: jdbc:h2:~/.h2/pimplerider
+    driverClassName: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+rsa:
+  privateKey: classpath:rsa/pimplerider.pem
+  publicKey: classpath:rsa/pimplerider.pem.pub
