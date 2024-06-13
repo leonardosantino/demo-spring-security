@@ -1,9 +1,9 @@
 package com.pimplerider.controller;
 
-import com.pimplerider.dto.request.QuantityRequest;
 import com.pimplerider.model.entity.Product;
 import com.pimplerider.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,7 +30,7 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> listAll() {
-        return service.findAll();
+    public Page<Product> findAll(@RequestParam int page, @RequestParam int size) {
+        return service.findAll(page, size);
     }
 }

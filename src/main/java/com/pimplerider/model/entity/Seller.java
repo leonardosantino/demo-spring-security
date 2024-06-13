@@ -4,11 +4,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.ToString;
 
 @Data
 @Entity
 @ToString
+@EqualsAndHashCode(callSuper = false)
 public class Seller extends User {
     @Id
     @GeneratedValue
@@ -18,3 +20,6 @@ public class Seller extends User {
     private String address;
 
 }
+
+
+

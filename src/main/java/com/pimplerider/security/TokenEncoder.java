@@ -18,7 +18,7 @@ public class TokenEncoder {
     private final JwtEncoder jwtEncoder;
 
     private final String issuer = "pimplerider";
-    private final long expiration = 15;
+    private final long expiration = 36000;
 
     public String encode() {
         return encode(new HashMap<>());

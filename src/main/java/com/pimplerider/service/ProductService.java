@@ -4,6 +4,8 @@ import com.pimplerider.model.entity.Product;
 import com.pimplerider.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,7 +27,7 @@ public class ProductService {
         return repository.findBySellerId(id);
     }
 
-    public List<Product> findAll() {
-        return repository.findAll();
+    public Page<Product> findAll(int page, int size) {
+        return repository.findAll(PageRequest.of(page -1, size));
     }
 }
