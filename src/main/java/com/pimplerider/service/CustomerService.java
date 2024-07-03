@@ -1,9 +1,9 @@
 package com.pimplerider.service;
 
+import com.pimplerider.exception.EmailAlreadyRegisteredException;
 import com.pimplerider.model.entity.Customer;
 import com.pimplerider.repository.CustomerRepository;
 import com.pimplerider.security.PasswordEncoder;
-import com.pimplerider.validation.EmailValidation;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -12,17 +12,15 @@ import java.util.List;
 @Service
 public class CustomerService {
     private final CustomerRepository repository;
-    private final EmailValidation emailValidation;
     private final PasswordEncoder encoder;
 
     public CustomerService(CustomerRepository repository) {
         this.repository = repository;
-        this.emailValidation = new EmailValidation(repository);
         this.encoder = new PasswordEncoder();
     }
 
     public Customer save(Customer customer) {
-        emailValidation.emailAlreadyExists(customer.getEmail());
+        emailAlreadyRegistered(customer.getEmail());
         customer.setPassword(encoder.encode(customer.getPassword()));
 
         return repository.save(customer);
@@ -34,5 +32,15 @@ public class CustomerService {
 
     public List<Customer> findAll() {
         return repository.findAll();
+    }
+
+    public void emailAlreadyRegistered(String email){
+        if (existsByEmail(email)) {
+            throw new EmailAlreadyRegisteredException("Already registered");
+        }
+    }
+
+    public boolean existsByEmail(String email){
+        return repository.existsByEmail(email);
     }
 }

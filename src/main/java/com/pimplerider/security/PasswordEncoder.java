@@ -1,15 +1,23 @@
 package com.pimplerider.security;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Component;
 
+@Component
 public class PasswordEncoder {
-    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+    private final BCryptPasswordEncoder bCrypt;
 
-    public String encode(String password) {
-        return encoder.encode(password);
+    public PasswordEncoder() {
+        this.bCrypt = new BCryptPasswordEncoder();
     }
 
-    public boolean matches(String password, String encodedPassword) {
-        return encoder.matches(password, encodedPassword);
+    public String encode(String password) {
+        return bCrypt.encode(password);
+    }
+
+    public void matches(String password, String encodedPassword) {
+        if(bCrypt.matches(password, encodedPassword)) return;
+
+        throw new IllegalArgumentException("Invalid password");
     }
 }

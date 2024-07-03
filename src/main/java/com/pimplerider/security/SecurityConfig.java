@@ -51,9 +51,8 @@ public class SecurityConfig {
     @Bean
     public JwtEncoder jwtEncoder() {
         var rsaKey = new RSAKey.Builder(publicKey).privateKey(privateKey).build();
-        var jwtEncoder  = new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(rsaKey)));
 
-        return jwtEncoder;
+        return new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(rsaKey)));
     }
 
     @Bean

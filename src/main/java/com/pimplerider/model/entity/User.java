@@ -9,12 +9,10 @@ import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
 import lombok.Data;
-import lombok.ToString;
 
 @Data
 @Entity
 @Table(name = "Users")
-@ToString
 @Inheritance(strategy = InheritanceType.JOINED)
 public class User {
     @Id

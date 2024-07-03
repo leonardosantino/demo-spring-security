@@ -1,12 +1,11 @@
 package com.pimplerider.service;
 
 import com.pimplerider.dto.request.UserRequest;
+import com.pimplerider.exception.EmailAlreadyRegisteredException;
 import com.pimplerider.model.Scope;
 import com.pimplerider.model.entity.Seller;
 import com.pimplerider.repository.SellerRepository;
-import com.pimplerider.repository.UserRepository;
 import com.pimplerider.security.PasswordEncoder;
-import com.pimplerider.validation.EmailValidation;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -16,38 +15,24 @@ import java.util.List;
 public class SellerService {
 
     private final SellerRepository repository;
-    private final EmailValidation validation;
     private final PasswordEncoder password;
-    private final UserRepository userRepository;
 
-    public SellerService(SellerRepository repository, UserRepository userRepository) {
+    public SellerService(SellerRepository repository) {
         this.repository = repository;
-        this.userRepository = userRepository;
-        this.validation =  new EmailValidation(repository);
         this.password = new PasswordEncoder();
 
     }
 
     public Seller authenticate(UserRequest user) {
-        var message = "User or password invalid";
+        var seller = findByEmail(user.email());
 
-        var userRepo = userRepository.findById(1L).orElseThrow(()->new EntityNotFoundException("User not found"));
-
-        System.out.println(userRepo);
-
-        var seller = repository.findByEmail(
-                user.email()
-        ).orElseThrow(()-> new EntityNotFoundException(message));
-        System.out.println(seller);
-        if(!password.matches(user.password(), seller.getPassword())){
-            throw new EntityNotFoundException(message);
-        }
+        password.matches(user.password(), seller.getPassword());
 
         return seller;
     }
 
     public Seller save(Seller seller) {
-        validation.emailAlreadyExists(seller.getEmail());
+        emailAlreadyRegistered(seller.getEmail());
 
         seller.setPassword(password.encode(seller.getPassword()));
         seller.setScope(Scope.SELLER);
@@ -56,11 +41,24 @@ public class SellerService {
     }
 
     public Seller findById(long id) {
-        return repository.findById(id).orElseThrow(()->new EntityNotFoundException("Seller not found"));
+        return repository.findById(id).orElseThrow(()->new EntityNotFoundException("Not found"));
     }
 
+    public Seller findByEmail(String email) {
+        return repository.findByEmail(email).orElseThrow(()->new EntityNotFoundException("Not Registered"));
+    }
 
     public List<Seller> findAll() {
         return repository.findAll();
+    }
+
+    public void emailAlreadyRegistered(String email){
+        if (existsByEmail(email)) {
+            throw new EmailAlreadyRegisteredException("Already registered");
+        }
+    }
+
+    public boolean existsByEmail(String email){
+        return repository.existsByEmail(email);
     }
 }
