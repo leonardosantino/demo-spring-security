@@ -1,5 +1,6 @@
 # Poopberry
-Spring boot | JAVA | SQL | H2 | Spring Security | AUTH0 | JWT
+
+Spring boot | Java | SQL | Spring Security | Auth0 | Jwt
 
 ### Start application
 
@@ -20,26 +21,26 @@ Documentation:
 Security:
 
 * Basic Auth:
-  - user
-  - password
+    - user
+    - password
 * Headers:
-  - X-CSRF-TOKEN: DMC3RFcvYsuxaK3CcAjiADDr0HNUcjN
+    - X-CSRF-TOKEN: DMC3RFcvYsuxaK3CcAjiADDr0HNUcjN
 * RSA:
-  - DOC: https://auth0.com/docs/secure/application-credentials/generate-rsa-key-pair
+    - DOC: https://auth0.com/docs/secure/application-credentials/generate-rsa-key-pair
 
 Git commands:
 
 * Criar branch local:
-  - git checkout -b *< nome da branch local >*
+    - git checkout -b *< nome da branch local >*
 
 * Criar branch remota e vincular com a local:
-  - git push --set-upstream origin *< nome da branch local >*
+    - git push --set-upstream origin *< nome da branch local >*
 
 Atualizar branch local com a branch main:
 
-  - git stash (Se houver alterações não comitadas)
-  - git pull --rebase origin main
-  - git stash pop (Se realizado o stash)
+- git stash (Se houver alterações não comitadas)
+- git pull --rebase origin main
+- git stash pop (Se realizado o stash)
 
 Convencional commits:
 
