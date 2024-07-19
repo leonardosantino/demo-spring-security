@@ -11,8 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/carts")
 public class CartController {
@@ -30,13 +28,7 @@ public class CartController {
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public Cart findById(@PathVariable long id) {
-        return cartService.findById(id);
-    }
-
-    @GetMapping
-    @ResponseStatus(HttpStatus.OK)
-    public List<Cart> listAll() {
-        return cartService.findAll();
+    public Cart findByCustomerId(@PathVariable long id) {
+        return cartService.findByCustomerId(id);
     }
 }

@@ -1,5 +1,5 @@
 package com.pimplerider.model;
 
-public enum Scope {
+public enum Role {
     CUSTOMER, SELLER
 }

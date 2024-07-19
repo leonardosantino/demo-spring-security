@@ -2,12 +2,9 @@ package com.pimplerider.service;
 
 import com.pimplerider.model.entity.Product;
 import com.pimplerider.repository.ProductRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class ProductService {
@@ -21,15 +18,16 @@ public class ProductService {
         return repository.save(product);
     }
 
-    public Product findById(long id) {
-        return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Product not found"));
-    }
 
-    public List<Product> findBySellerId(long id) {
-        return repository.findBySellerId(id);
+    public Page<Product> findBySellerId(long id, int page, int size) {
+        return repository.findBySellerId(id, PageRequest.of(page, size));
     }
 
     public Page<Product> findAll(int page, int size) {
-        return repository.findAll(PageRequest.of(page -1, size));
+        return repository.findAll(PageRequest.of(page - 1, size));
+    }
+
+    void delete(long id) {
+        repository.deleteById(id);
     }
 }

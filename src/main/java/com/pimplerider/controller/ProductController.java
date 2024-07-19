@@ -11,8 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/products")
 public class ProductController {
@@ -27,14 +25,9 @@ public class ProductController {
         return service.save(product);
     }
 
-    @GetMapping("/{id}")
-    public Product findById(@PathVariable long id) {
-        return service.findById(id);
-    }
-
     @GetMapping("/seller/{id}")
-    public List<Product> findBySellerId(@PathVariable long id) {
-        return service.findBySellerId(id);
+    public Page<Product> findBySellerId(@PathVariable long id, @RequestParam int page, @RequestParam int size) {
+        return service.findBySellerId(id, page, size);
     }
 
     @GetMapping

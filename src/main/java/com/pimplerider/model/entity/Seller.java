@@ -3,9 +3,12 @@ package com.pimplerider.model.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
+
+import java.util.List;
 
 @Data
 @Entity
@@ -16,9 +19,10 @@ public class Seller extends User {
     @GeneratedValue
     private long id;
     private String name;
-    private String document;
-    private String address;
+    private String cnpj;
 
+    @OneToMany
+    private List<Address> addresses;
 }
 
 

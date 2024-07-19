@@ -2,10 +2,7 @@ package com.pimplerider.service;
 
 import com.pimplerider.model.entity.Cart;
 import com.pimplerider.repository.CartRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class CartService {
@@ -19,11 +16,7 @@ public class CartService {
         return repository.save(cart);
     }
 
-    public Cart findById(long id) {
-        return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Cart not found"));
-    }
-
-    public List<Cart> findAll() {
-        return repository.findAll();
+    public Cart findByCustomerId(long id) {
+        return repository.findByCustomerId(id);
     }
 }

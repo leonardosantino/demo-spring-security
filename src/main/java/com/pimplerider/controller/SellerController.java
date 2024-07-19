@@ -2,10 +2,11 @@ package com.pimplerider.controller;
 
 import com.pimplerider.dto.request.UserRequest;
 import com.pimplerider.dto.response.UserResponse;
-import com.pimplerider.model.Scope;
+import com.pimplerider.model.Role;
 import com.pimplerider.model.entity.Seller;
 import com.pimplerider.security.TokenEncoder;
 import com.pimplerider.service.SellerService;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Instant;
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -31,7 +31,7 @@ public class SellerController {
     @PostMapping("/sign-in")
     public UserResponse signIn(@RequestBody UserRequest user) {
         var id = service.authenticate(user).getId();
-        var token = tokenEncoder.encode(Map.of("scope", Scope.SELLER));
+        var token = tokenEncoder.encode(Map.of("scope", Role.SELLER));
         var expiresIn = Instant.now().plusSeconds(60);
 
         return new UserResponse(id, token, expiresIn);
@@ -47,8 +47,8 @@ public class SellerController {
         return service.findById(id);
     }
 
-    @GetMapping
-    public List<Seller> listAll() {
-        return service.findAll();
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable long id) {
+        service.delete(id);
     }
 }

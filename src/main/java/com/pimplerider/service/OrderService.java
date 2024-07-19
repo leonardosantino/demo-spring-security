@@ -18,7 +18,7 @@ public class OrderService {
         return repository.save(order);
     }
 
-    public List<Order> findAll() {
-        return repository.findAll();
+    public List<Order> findByCustomerId(long id) {
+        return repository.findByCustomerId(id);
     }
 }

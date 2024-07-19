@@ -1,7 +1,7 @@
 package com.pimplerider.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.pimplerider.model.Scope;
+import com.pimplerider.model.Role;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -19,8 +19,7 @@ public class User {
     @GeneratedValue
     private long id;
     private String email;
-
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
-    private Scope scope;
+    private Role role;
 }

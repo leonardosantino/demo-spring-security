@@ -2,14 +2,12 @@ package com.pimplerider.service;
 
 import com.pimplerider.dto.request.UserRequest;
 import com.pimplerider.exception.EmailAlreadyRegisteredException;
-import com.pimplerider.model.Scope;
+import com.pimplerider.model.Role;
 import com.pimplerider.model.entity.Seller;
 import com.pimplerider.repository.SellerRepository;
 import com.pimplerider.security.PasswordEncoder;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class SellerService {
@@ -32,33 +30,33 @@ public class SellerService {
     }
 
     public Seller save(Seller seller) {
-        emailAlreadyRegistered(seller.getEmail());
+//        emailAlreadyRegistered(seller.getEmail());
 
         seller.setPassword(password.encode(seller.getPassword()));
-        seller.setScope(Scope.SELLER);
+        seller.setRole(Role.SELLER);
 
         return repository.save(seller);
     }
 
     public Seller findById(long id) {
-        return repository.findById(id).orElseThrow(()->new EntityNotFoundException("Not found"));
+        return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Not found"));
     }
 
-    public Seller findByEmail(String email) {
-        return repository.findByEmail(email).orElseThrow(()->new EntityNotFoundException("Not Registered"));
+    public void delete(long id) {
+        repository.deleteById(id);
     }
 
-    public List<Seller> findAll() {
-        return repository.findAll();
+    private Seller findByEmail(String email) {
+        return repository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("Not Registered"));
     }
 
-    public void emailAlreadyRegistered(String email){
+    private void emailAlreadyRegistered(String email) {
         if (existsByEmail(email)) {
             throw new EmailAlreadyRegisteredException("Already registered");
         }
     }
 
-    public boolean existsByEmail(String email){
+    private boolean existsByEmail(String email) {
         return repository.existsByEmail(email);
     }
 }

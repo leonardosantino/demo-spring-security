@@ -7,8 +7,6 @@ import com.pimplerider.security.PasswordEncoder;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
 @Service
 public class CustomerService {
     private final CustomerRepository repository;
@@ -30,17 +28,13 @@ public class CustomerService {
         return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Customer not found"));
     }
 
-    public List<Customer> findAll() {
-        return repository.findAll();
-    }
-
-    public void emailAlreadyRegistered(String email){
+    private void emailAlreadyRegistered(String email) {
         if (existsByEmail(email)) {
             throw new EmailAlreadyRegisteredException("Already registered");
         }
     }
 
-    public boolean existsByEmail(String email){
+    private boolean existsByEmail(String email) {
         return repository.existsByEmail(email);
     }
 }

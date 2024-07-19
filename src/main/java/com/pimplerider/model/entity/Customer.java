@@ -3,8 +3,11 @@ package com.pimplerider.model.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+
+import java.util.List;
 
 @Data
 @Entity
@@ -17,5 +20,7 @@ public class Customer extends User {
     private String lastName;
     private String birthDate;
     private String cpf;
-    private String address;
+
+    @OneToMany
+    private List<Address> addresses;
 }
