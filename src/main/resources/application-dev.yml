@@ -5,19 +5,14 @@ spring:
       password: 2fbb2947-45eb-44fa-adb6-25db9a45b152
 
   datasource:
-    username: pimplerider
-    password:
-    url: jdbc:h2:~/.h2/pimplerider
-    driverClassName: org.h2.Driver
-
-  h2:
-    console:
-      enabled: true
-
+    url: jdbc:postgresql://localhost:5432/pimplerider
+    username: root
+    password: root
+    driverClassName: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: create-drop
-      
+
 rsa:
   privateKey: classpath:static/pimplerider.pem
   publicKey: classpath:static/pimplerider.pem.pub
