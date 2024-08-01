@@ -14,7 +14,7 @@ import java.util.Map;
 @Component
 public class TokenEncoder {
     private static final String ISSUER = "pimplerider";
-    private static final long EXPIRATION = 36000;
+    private static final long EXPIRATION = 3600;
 
     private final JwtEncoder jwtEncoder;
 
@@ -27,7 +27,7 @@ public class TokenEncoder {
     }
 
     public String encode(Map<String, Object> claims) {
-        var instant =Instant.now();
+        var instant = Instant.now();
         var parameters = JwtEncoderParameters.from(JwtClaimsSet.builder()
                 .issuer(ISSUER)
                 .issuedAt(instant)
@@ -36,7 +36,7 @@ public class TokenEncoder {
                 .claims(map -> map.putAll(claims))
                 .build());
 
-       return jwtEncoder.encode(parameters).getTokenValue();
+        return jwtEncoder.encode(parameters).getTokenValue();
     }
 
 }

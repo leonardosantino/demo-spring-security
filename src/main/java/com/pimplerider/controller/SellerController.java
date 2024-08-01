@@ -2,7 +2,6 @@ package com.pimplerider.controller;
 
 import com.pimplerider.dto.request.UserRequest;
 import com.pimplerider.dto.response.UserResponse;
-import com.pimplerider.model.Role;
 import com.pimplerider.model.entity.Seller;
 import com.pimplerider.security.TokenEncoder;
 import com.pimplerider.service.SellerService;
@@ -14,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.time.Instant;
 import java.util.Map;
 
 @RestController
@@ -30,11 +28,14 @@ public class SellerController {
 
     @PostMapping("/sign-in")
     public UserResponse signIn(@RequestBody UserRequest user) {
-        var id = service.authenticate(user).getId();
-        var token = tokenEncoder.encode(Map.of("scope", Role.SELLER));
-        var expiresIn = Instant.now().plusSeconds(60);
+        var userAuth = service.authenticate(user);
 
-        return new UserResponse(id, token, expiresIn);
+        var token = tokenEncoder.encode(
+                Map.of("scope", userAuth.getRole().name())
+        );
+        System.out.println(userAuth.getRole());
+
+        return new UserResponse(userAuth.getId(), token);
     }
 
     @PostMapping

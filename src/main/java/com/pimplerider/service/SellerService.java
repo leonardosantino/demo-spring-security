@@ -2,7 +2,6 @@ package com.pimplerider.service;
 
 import com.pimplerider.dto.request.UserRequest;
 import com.pimplerider.exception.EmailAlreadyRegisteredException;
-import com.pimplerider.model.Role;
 import com.pimplerider.model.entity.Seller;
 import com.pimplerider.repository.SellerRepository;
 import com.pimplerider.security.PasswordEncoder;
@@ -33,7 +32,6 @@ public class SellerService {
 //        emailAlreadyRegistered(seller.getEmail());
 
         seller.setPassword(password.encode(seller.getPassword()));
-        seller.setRole(Role.SELLER);
 
         return repository.save(seller);
     }
