@@ -33,7 +33,6 @@ public class SellerController {
         var token = tokenEncoder.encode(
                 Map.of("scope", userAuth.getRole().name())
         );
-        System.out.println(userAuth.getRole());
 
         return new UserResponse(userAuth.getId(), token);
     }
@@ -44,6 +43,7 @@ public class SellerController {
     }
 
     @GetMapping("/{id}")
+//    @PreAuthorize("hasAuthority('SCOPE_SELLER')")
     public Seller findById(@PathVariable long id) {
         return service.findById(id);
     }
