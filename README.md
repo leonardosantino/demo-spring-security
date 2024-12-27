@@ -1,4 +1,4 @@
-# Poopberry
+# Pimplerider
 
 Spring boot | Java | SQL | Spring Security | Auth0 | Jwt
 
