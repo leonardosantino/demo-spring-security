@@ -7,6 +7,7 @@ import jakarta.persistence.OneToMany;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -17,9 +18,7 @@ public class Customer extends User {
     @GeneratedValue
     private long id;
     private String name;
-    private String lastName;
-    private String birthDate;
-    private String cpf;
+    private LocalDateTime dateOfBirth;
 
     @OneToMany
     private List<Address> addresses;

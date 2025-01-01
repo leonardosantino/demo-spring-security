@@ -19,7 +19,6 @@ public class Seller extends User {
     @GeneratedValue
     private long id;
     private String name;
-    private String cnpj;
 
     @OneToMany
     private List<Address> addresses;

@@ -13,8 +13,6 @@ public class Cart {
     @GeneratedValue
     private long id;
 
-    private double total;
-
     @OneToOne
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private Customer customer;
