@@ -1,8 +1,7 @@
 package com.pimplerider.model.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
@@ -16,4 +15,9 @@ public class Address {
     private String state;
     private String country;
     private String postalCode;
+
+    @ManyToOne
+    @JoinColumn(name = "customer_id")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private Customer customer;
 }

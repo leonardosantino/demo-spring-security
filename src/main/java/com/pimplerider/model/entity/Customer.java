@@ -1,8 +1,6 @@
 package com.pimplerider.model.entity;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -14,12 +12,9 @@ import java.util.List;
 @Entity
 @EqualsAndHashCode(callSuper = false)
 public class Customer extends User {
-    @Id
-    @GeneratedValue
-    private long id;
     private String name;
     private LocalDateTime dateOfBirth;
 
-    @OneToMany
+    @OneToMany(mappedBy = "customer")
     private List<Address> addresses;
 }

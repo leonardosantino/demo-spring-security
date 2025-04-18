@@ -6,8 +6,8 @@ spring:
 
   datasource:
     url: jdbc:postgresql://localhost:5432/pimplerider
-    username: root
-    password: root
+    username: pimplerider
+    password: IB4NvG4x
     driverClassName: org.postgresql.Driver
   jpa:
     hibernate:

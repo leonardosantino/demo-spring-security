@@ -24,9 +24,9 @@ import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.time.Duration;
 
-@Configuration
-@EnableWebSecurity
-//@EnableMethodSecurity
+ @Configuration
+// @EnableWebSecurity
+// @EnableMethodSecurity
 public class SecurityConfig {
     @Value("${rsa.publicKey}")
     private RSAPublicKey publicKey;
@@ -40,11 +40,11 @@ public class SecurityConfig {
                 .oauth2ResourceServer(configurer -> configurer.jwt(Customizer.withDefaults()))
                 .sessionManagement(configurer -> configurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(registry -> registry
-                        .requestMatchers(HttpMethod.POST, "/auth").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/sellers").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/sellers/sign-in").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/sellers/**").hasAuthority("SCOPE_SELLER")
-                        .anyRequest().authenticated()
+//                        .requestMatchers(HttpMethod.POST, "/auth").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/sellers").permitAll()
+//                        .requestMatchers(HttpMethod.POST, "/sellers/sign-in").permitAll()
+//                        .requestMatchers(HttpMethod.GET, "/sellers/**").hasAuthority("SCOPE_SELLER")
+                        .anyRequest().permitAll()
                 );
 
         return http.build();

@@ -2,6 +2,8 @@ package com.pimplerider.repository;
 
 import com.pimplerider.model.entity.Address;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-interface AddressRepository extends JpaRepository<Address, Long> {
+@Repository
+public interface AddressRepository extends JpaRepository<Address, Long> {
 }
