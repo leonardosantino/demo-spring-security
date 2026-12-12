@@ -1,4 +1,4 @@
-# Spring Boot Java SQL
+# Spring Security
 
 Spring boot | Spring Security | Oauth2 | | Java | SQL
 
