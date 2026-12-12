@@ -1,4 +1,4 @@
-package com.pimplerider.model.entity;
+package com.application.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;

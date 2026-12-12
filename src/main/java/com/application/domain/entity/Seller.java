@@ -1,4 +1,4 @@
-package com.pimplerider.model.entity;
+package com.application.model.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

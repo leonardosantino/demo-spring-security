@@ -1,10 +1,10 @@
-package com.pimplerider.controller;
+package com.application.controller;
 
-import com.pimplerider.dto.request.UserRequest;
-import com.pimplerider.dto.response.UserResponse;
-import com.pimplerider.model.entity.Seller;
-import com.pimplerider.security.TokenEncoder;
-import com.pimplerider.service.SellerService;
+import com.application.controller.dto.request.UserRequest;
+import com.application.controller.dto.response.UserResponse;
+import com.application.domain.entity.Seller;
+import com.application.security.TokenEncoder;
+import com.application.service.SellerService;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

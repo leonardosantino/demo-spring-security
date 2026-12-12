@@ -1,4 +1,4 @@
-package com.pimplerider.controller;
+package com.application.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.web.csrf.CsrfToken;

@@ -1,10 +1,10 @@
-package com.pimplerider.service;
+package com.application.service;
 
-import com.pimplerider.dto.request.UserRequest;
-import com.pimplerider.exception.EmailAlreadyRegisteredException;
-import com.pimplerider.model.entity.Seller;
-import com.pimplerider.repository.SellerRepository;
-import com.pimplerider.security.PasswordEncoder;
+import com.application.controller.dto.request.UserRequest;
+import com.application.exception.EmailAlreadyRegisteredException;
+import com.application.domain.entity.Seller;
+import com.application.repository.SellerRepository;
+import com.application.security.PasswordEncoder;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 

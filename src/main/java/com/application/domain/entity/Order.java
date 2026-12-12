@@ -1,25 +1,28 @@
-package com.pimplerider.model.entity;
+package com.application.model.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.pimplerider.model.Role;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 @Entity
-@Table(name = "Users")
-@Inheritance(strategy = InheritanceType.JOINED)
-public class User {
+@Table(name = "Orders")
+public class Order {
     @Id
     @GeneratedValue
     private long id;
-    private String email;
+
+    @ManyToOne
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private String password;
-    private Role role;
+    private Customer customer;
+
+    @ManyToMany
+    private List<Product> products;
 }
