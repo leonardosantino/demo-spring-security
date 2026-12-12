@@ -1,60 +1,62 @@
 package com.application.service;
 
-import com.application.controller.dto.request.UserRequest;
-import com.application.exception.EmailAlreadyRegisteredException;
-import com.application.domain.entity.Seller;
-import com.application.repository.SellerRepository;
-import com.application.security.PasswordEncoder;
-import jakarta.persistence.EntityNotFoundException;
+import com.application.domain.entity.User;
+import com.application.domain.object.Role;
+import com.application.exception.ConflictException;
+import com.application.exception.NotFoundException;
+import com.application.repository.UserRepository;
+import com.application.security.encoder.PasswordEncoder;
+import java.time.Instant;
+import java.util.Set;
 import org.springframework.stereotype.Service;
 
 @Service
-public class SellerService {
+public class UserService {
 
-    private final SellerRepository repository;
-    private final PasswordEncoder password;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public SellerService(SellerRepository repository) {
-        this.repository = repository;
-        this.password = new PasswordEncoder();
-
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = new PasswordEncoder();
     }
 
-    public Seller authenticate(UserRequest user) {
-        var seller = findByEmail(user.email());
+    public User signUp(User user) {
+        emailAlreadyRegistered(user.getEmail());
 
-        password.matches(user.password(), seller.getPassword());
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setRoles(Set.of(Role.USER));
 
-        return seller;
+        user.setCreatedAt(Instant.now());
+
+        return userRepository.save(user);
     }
 
-    public Seller save(Seller seller) {
-//        emailAlreadyRegistered(seller.getEmail());
+    public User signIn(User request) {
+        var user = findByEmail(request.getEmail());
 
-        seller.setPassword(password.encode(seller.getPassword()));
+        passwordEncoder.matches(request.getPassword(), user.getPassword());
 
-        return repository.save(seller);
+        return user;
     }
 
-    public Seller findById(long id) {
-        return repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Not found"));
+    public User findById(long id) {
+        return userRepository.findById(id).orElseThrow(() -> new NotFoundException("Not Found"));
     }
 
-    public void delete(long id) {
-        repository.deleteById(id);
-    }
-
-    private Seller findByEmail(String email) {
-        return repository.findByEmail(email).orElseThrow(() -> new EntityNotFoundException("Not Registered"));
+    private User findByEmail(String email) {
+        return userRepository
+                .findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("Not Found"));
     }
 
     private void emailAlreadyRegistered(String email) {
         if (existsByEmail(email)) {
-            throw new EmailAlreadyRegisteredException("Already registered");
+            throw new ConflictException("Email Already Registered");
         }
     }
 
     private boolean existsByEmail(String email) {
-        return repository.existsByEmail(email);
+        return userRepository.existsByEmail(email);
     }
 }

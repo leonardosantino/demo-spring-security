@@ -1,4 +1,3 @@
-package com.pimplerider.dto.request;
+package com.application.controller.dto.request;
 
-public record UserRequest(String email, String password){
-}
+public record UserRequest(String email, String password) {}

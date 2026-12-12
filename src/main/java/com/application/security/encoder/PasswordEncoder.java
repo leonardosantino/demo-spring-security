@@ -1,5 +1,6 @@
-package com.pimplerider.security;
+package com.application.security.encoder;
 
+import com.application.exception.UnauthorizedException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -16,8 +17,8 @@ public class PasswordEncoder {
     }
 
     public void matches(String password, String encodedPassword) {
-        if(bCrypt.matches(password, encodedPassword)) return;
+        if (bCrypt.matches(password, encodedPassword)) return;
 
-        throw new IllegalArgumentException("Invalid password");
+        throw new UnauthorizedException("Unauthorized");
     }
 }

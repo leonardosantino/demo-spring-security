@@ -1,55 +1,25 @@
 package com.application.controller;
 
-import com.application.controller.dto.request.UserRequest;
 import com.application.controller.dto.response.UserResponse;
-import com.application.domain.entity.Seller;
-import com.application.security.TokenEncoder;
-import com.application.service.SellerService;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.util.Map;
+import com.application.service.UserService;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/sellers")
-public class SellerController {
-    private final SellerService service;
-    private final TokenEncoder tokenEncoder;
+@RequestMapping("/users")
+public class UserController {
+    private final UserService service;
 
-    public SellerController(SellerService service, TokenEncoder tokenEncoder) {
+    public UserController(UserService service) {
         this.service = service;
-        this.tokenEncoder = tokenEncoder;
     }
 
-    @PostMapping("/sign-in")
-    public UserResponse signIn(@RequestBody UserRequest user) {
-        var userAuth = service.authenticate(user);
-
-        var token = tokenEncoder.encode(
-                Map.of("scope", userAuth.getRole().name())
-        );
-
-        return new UserResponse(userAuth.getId(), token);
-    }
-
-    @PostMapping
-    public Seller save(@RequestBody Seller seller) {
-        return service.save(seller);
-    }
-
+    //  @PreAuthorize("hasAuthority('SCOPE_USER')")
     @GetMapping("/{id}")
-//    @PreAuthorize("hasAuthority('SCOPE_SELLER')")
-    public Seller findById(@PathVariable long id) {
-        return service.findById(id);
-    }
+    @ResponseStatus(HttpStatus.OK)
+    public UserResponse findById(@PathVariable long id) {
+        var user = service.findById(id);
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable long id) {
-        service.delete(id);
+        return new UserResponse(user.getId(), user.getEmail(), user.getRoles());
     }
 }

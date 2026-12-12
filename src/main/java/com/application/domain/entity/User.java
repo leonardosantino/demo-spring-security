@@ -1,25 +1,35 @@
-package com.application.model.entity;
+package com.application.domain.entity;
 
+import com.application.domain.object.Role;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.application.model.Role;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import java.time.Instant;
+import java.util.Set;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @Entity
-@Table(name = "Users")
-@Inheritance(strategy = InheritanceType.JOINED)
+@Table(name = "users")
+@NoArgsConstructor
 public class User {
     @Id
-    @GeneratedValue
-    private long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     private String email;
+
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
-    private Role role;
+
+    @Enumerated(EnumType.STRING)
+    private Set<Role> roles;
+
+    private Instant createdAt;
+    private Instant updatedAt;
+
+    public User(String email, String password) {
+        this.email = email;
+        this.password = password;
+    }
 }

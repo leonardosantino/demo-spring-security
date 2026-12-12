@@ -5,6 +5,6 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: pimplerider
-      POSTGRES_USER: pimplerider
-      POSTGRES_PASSWORD: IB4NvG4x
+      POSTGRES_DB: application
+      POSTGRES_USER: local
+      POSTGRES_PASSWORD: 25db9a45b152
