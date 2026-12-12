@@ -1,6 +1,6 @@
 # Spring Boot Java SQL
 
-Spring boot | Spring Security | Auth0 | | Java | SQL
+Spring boot | Spring Security | Oauth2 | | Java | SQL
 
 ### Start application
 
